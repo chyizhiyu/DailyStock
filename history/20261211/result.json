@@ -1,0 +1,156 @@
+{
+  "request": {
+    "as_of": "2026-12-11",
+    "markets": [
+      "CN",
+      "HK"
+    ],
+    "dry_run": true
+  },
+  "final_candidates": [],
+  "steps": [
+    {
+      "name": "step1_fetch_meta",
+      "input_count": 0,
+      "output_count": 7930,
+      "elapsed_seconds": 212.997180017,
+      "rejection_counts": {},
+      "output_market_counts": {
+        "CN": 5117,
+        "HK": 2813
+      },
+      "rejected_market_counts": {},
+      "rejection_market_counts": {},
+      "artifacts": [
+        "/home/runner/work/DailyStock/DailyStock/runs/20261211/step1_meta.csv"
+      ]
+    },
+    {
+      "name": "step2_hard_filters",
+      "input_count": 7930,
+      "output_count": 35,
+      "elapsed_seconds": 0.043043388999990384,
+      "rejection_counts": {
+        "risk_screen": 1525,
+        "listing_age": 485,
+        "liquidity": 5864,
+        "market_cap": 18,
+        "performance_floor": 3
+      },
+      "output_market_counts": {
+        "HK": 35
+      },
+      "rejected_market_counts": {
+        "CN": 5117,
+        "HK": 2778
+      },
+      "rejection_market_counts": {
+        "liquidity": {
+          "CN": 4933,
+          "HK": 931
+        },
+        "listing_age": {
+          "CN": 181,
+          "HK": 304
+        },
+        "market_cap": {
+          "HK": 18
+        },
+        "performance_floor": {
+          "HK": 3
+        },
+        "risk_screen": {
+          "CN": 3,
+          "HK": 1522
+        }
+      },
+      "artifacts": [
+        "/home/runner/work/DailyStock/DailyStock/runs/20261211/step2_hard_filters_candidates.csv",
+        "/home/runner/work/DailyStock/DailyStock/runs/20261211/step2_hard_filters_rejected.csv"
+      ]
+    },
+    {
+      "name": "step3_financial_quality",
+      "input_count": 35,
+      "output_count": 8,
+      "elapsed_seconds": 0.012204112000006262,
+      "rejection_counts": {
+        "profitability": 25,
+        "leverage": 1,
+        "cash_flow_quality": 1
+      },
+      "output_market_counts": {
+        "HK": 8
+      },
+      "rejected_market_counts": {
+        "HK": 27
+      },
+      "rejection_market_counts": {
+        "cash_flow_quality": {
+          "HK": 1
+        },
+        "leverage": {
+          "HK": 1
+        },
+        "profitability": {
+          "HK": 25
+        }
+      },
+      "artifacts": [
+        "/home/runner/work/DailyStock/DailyStock/runs/20261211/step3_financial_quality_candidates.csv",
+        "/home/runner/work/DailyStock/DailyStock/runs/20261211/step3_financial_quality_rejected.csv"
+      ]
+    },
+    {
+      "name": "step4_valuation",
+      "input_count": 8,
+      "output_count": 0,
+      "elapsed_seconds": 0.013598057999956836,
+      "rejection_counts": {
+        "pe_valuation_percentile": 8
+      },
+      "output_market_counts": {},
+      "rejected_market_counts": {
+        "HK": 8
+      },
+      "rejection_market_counts": {
+        "pe_valuation_percentile": {
+          "HK": 8
+        }
+      },
+      "artifacts": [
+        "/home/runner/work/DailyStock/DailyStock/runs/20261211/step4_valuation_candidates.csv",
+        "/home/runner/work/DailyStock/DailyStock/runs/20261211/step4_valuation_rejected.csv"
+      ]
+    },
+    {
+      "name": "step5_futu_executor",
+      "input_count": 0,
+      "output_count": 0,
+      "elapsed_seconds": 0.0004404759999943053,
+      "rejection_counts": {},
+      "output_market_counts": {},
+      "rejected_market_counts": {},
+      "rejection_market_counts": {},
+      "artifacts": [
+        "/home/runner/work/DailyStock/DailyStock/runs/20261211/step5_scanned.csv",
+        "/home/runner/work/DailyStock/DailyStock/runs/20261211/step5_execution_plan.csv"
+      ]
+    }
+  ],
+  "execution_plan": [],
+  "artifacts": [
+    "/home/runner/work/DailyStock/DailyStock/runs/20261211/step1_meta.csv",
+    "/home/runner/work/DailyStock/DailyStock/runs/20261211/step2_hard_filters_candidates.csv",
+    "/home/runner/work/DailyStock/DailyStock/runs/20261211/step2_hard_filters_rejected.csv",
+    "/home/runner/work/DailyStock/DailyStock/runs/20261211/step3_financial_quality_candidates.csv",
+    "/home/runner/work/DailyStock/DailyStock/runs/20261211/step3_financial_quality_rejected.csv",
+    "/home/runner/work/DailyStock/DailyStock/runs/20261211/step4_valuation_candidates.csv",
+    "/home/runner/work/DailyStock/DailyStock/runs/20261211/step4_valuation_rejected.csv",
+    "/home/runner/work/DailyStock/DailyStock/runs/20261211/step5_scanned.csv",
+    "/home/runner/work/DailyStock/DailyStock/runs/20261211/step5_execution_plan.csv",
+    "/home/runner/work/DailyStock/DailyStock/runs/20261211/dashboard.md",
+    "/home/runner/work/DailyStock/DailyStock/runs/20261211/feishu_summary.md",
+    "/home/runner/work/DailyStock/DailyStock/runs/20261211/result.json"
+  ]
+}
